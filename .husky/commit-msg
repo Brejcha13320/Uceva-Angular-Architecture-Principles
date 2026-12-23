@@ -1,0 +1,60 @@
+# Valida ramas y commits según las Normas Generales (secciones 2, 3, 4 y 5)
+export LC_ALL=C
+
+mensaje=$(grep -v '^#' "$1" | grep -v '^[[:space:]]*$' | head -n 1 | tr -d '\r')
+rama=$(git branch --show-current)
+inicial='chore: crear estructura inicial del proyecto'
+
+# Los merge usan el mensaje que propone Git y se permiten en la rama principal
+if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+  exit 0
+fi
+
+rechazar() {
+  echo ""
+  echo "COMMIT RECHAZADO: $1"
+  echo "$2"
+  echo ""
+  exit 1
+}
+
+# --- Rama ---
+case "$rama" in
+  "") ;; # sin rama activa (por ejemplo, durante un rebase)
+  main|master)
+    if [ "$mensaje" != "$inicial" ] || git log --format=%s 2>/dev/null | grep -Fxq "$inicial"; then
+      rechazar "no se trabaja directamente sobre $rama." \
+        "Crea tu rama: git switch -c feature/220123456-formulario-contacto
+(Única excepción, una sola vez: $inicial)"
+    fi
+    ;;
+  *)
+    if ! echo "$rama" | grep -Eq '^(feature|bugfix)/[0-9]+-[a-z0-9]+(-[a-z0-9]+)*$'; then
+      rechazar "la rama '$rama' no cumple el estándar." \
+        "Formato: feature/<código>-<descripción> o bugfix/<código>-<descripción>
+Para renombrarla: git branch -m feature/220123456-formulario-contacto"
+    fi
+    ;;
+esac
+
+# --- Mensaje ---
+if ! echo "$mensaje" | grep -Eq '^(feat|fix|style|refactor|docs|chore): [^ ]'; then
+  rechazar "el mensaje no sigue el formato 'tipo: descripción'." \
+    "Tipos: feat, fix, style, refactor, docs, chore
+Ejemplo: feat: agregar formulario de contacto"
+fi
+
+descripcion=${mensaje#*: }
+
+if ! echo "$descripcion" | grep -Eq '^[a-z][^ ]*(ar|er|ir) +[^ ]'; then
+  rechazar "la descripción debe empezar con un verbo en infinitivo y minúscula, y decir qué se hizo." \
+    "Ejemplo: fix: corregir ruta de las imágenes"
+fi
+
+if echo "$descripcion" | grep -Eq '\.[[:space:]]*$'; then
+  rechazar "la descripción no lleva punto final." "Quita el punto e intenta de nuevo."
+fi
+
+if echo "$descripcion" | grep -Eiq '^[^ ]+ +((el|la|los|las|un|unos) +)?(cambios?|avances?|final|update)$'; then
+  rechazar "el mensaje es genérico." "Di qué cambió. Ejemplo: style: dar formato al código con Prettier"
+fi

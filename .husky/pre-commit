@@ -1,0 +1,14 @@
+# Revisa que los archivos del commit estén formateados con Prettier (sección 8)
+lista() {
+  git diff --cached --name-only --diff-filter=ACMR -z -- '*.html' '*.css' '*.scss' '*.js' '*.ts'
+}
+
+if [ -n "$(lista | tr '\0' '\n')" ]; then
+  if ! lista | xargs -0 npx --no -- prettier --check; then
+    echo ""
+    echo "COMMIT RECHAZADO: hay archivos sin formatear."
+    echo "Formatéalos con Shift + Alt + F (o: npx prettier --write .), haz git add y repite el commit."
+    echo ""
+    exit 1
+  fi
+fi
