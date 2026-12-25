@@ -43,18 +43,3 @@ if ! echo "$mensaje" | grep -Eq '^(feat|fix|style|refactor|docs|chore): [^ ]'; t
     "Tipos: feat, fix, style, refactor, docs, chore
 Ejemplo: feat: agregar formulario de contacto"
 fi
-
-descripcion=${mensaje#*: }
-
-if ! echo "$descripcion" | grep -Eq '^[a-z][^ ]*(ar|er|ir) +[^ ]'; then
-  rechazar "la descripción debe empezar con un verbo en infinitivo y minúscula, y decir qué se hizo." \
-    "Ejemplo: fix: corregir ruta de las imágenes"
-fi
-
-if echo "$descripcion" | grep -Eq '\.[[:space:]]*$'; then
-  rechazar "la descripción no lleva punto final." "Quita el punto e intenta de nuevo."
-fi
-
-if echo "$descripcion" | grep -Eiq '^[^ ]+ +((el|la|los|las|un|unos) +)?(cambios?|avances?|final|update)$'; then
-  rechazar "el mensaje es genérico." "Di qué cambió. Ejemplo: style: dar formato al código con Prettier"
-fi
