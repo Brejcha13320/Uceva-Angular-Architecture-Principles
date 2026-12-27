@@ -1,0 +1,27 @@
+<header class="bg-white border-bottom shadow-sm">
+    <div class="container-fluid d-flex align-items-center justify-content-between py-3 px-4">
+        <div class="d-flex align-items-center gap-2 fs-5 fw-semibold">
+            <span class="badge text-bg-primary fs-5">
+                <app-icon icon="diagram-3" />
+            </span>
+            Principios de Arquitectura
+        </div>
+
+        <nav>
+            <ul class="nav nav-pills gap-1">
+                @for (item of navbarItems(); track item.route) {
+                    <li class="nav-item">
+                        <a
+                            class="nav-link d-flex align-items-center gap-2"
+                            routerLinkActive="active"
+                            [routerLink]="item.route"
+                        >
+                            <app-icon [icon]="item.icon" />
+                            {{ item.label }}
+                        </a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+</header>
