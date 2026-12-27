@@ -1,9 +1,13 @@
 import { Component } from '@angular/core';
+import { CardGroup } from '../../../../shared/components/card-group/card-group';
 import { Title } from '../../../../shared/components/title/title';
+import { COHESION_CARDS } from '../../data/cohesion-data';
 
 @Component({
-    imports: [Title],
+    imports: [Title, CardGroup],
     templateUrl: './cohesion-page.html',
-    styleUrl: './cohesion-page.scss',
+    host: { class: 'd-block' },
 })
-export class CohesionPage {}
+export class CohesionPage {
+    protected readonly cards = COHESION_CARDS;
+}
