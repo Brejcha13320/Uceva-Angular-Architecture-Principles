@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NavbarItem } from '../../interfaces/navbar';
 import { Icon } from '../icon/icon';
@@ -10,4 +10,5 @@ import { Icon } from '../icon/icon';
 })
 export class Navbar {
     readonly navbarItems = input.required<NavbarItem[]>();
+    readonly menuOpen = signal(false);
 }

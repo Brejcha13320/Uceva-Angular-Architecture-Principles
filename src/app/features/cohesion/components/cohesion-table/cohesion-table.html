@@ -5,24 +5,26 @@
 </p>
 <!-- cohesion-table.html -->
 <div class="card shadow-sm overflow-hidden">
-    <table class="table table-hover align-middle mb-0">
-        <thead class="table-light">
-            <tr>
-                <th scope="col">Tipo</th>
-                <th scope="col">Qué los une</th>
-                <th scope="col">Ejemplo</th>
-                <th scope="col">Nivel</th>
-            </tr>
-        </thead>
-        <tbody>
-            @for (item of items(); track item.id) {
+    <div class="table-responsive">
+        <table class="table table-hover align-middle text-nowrap mb-0">
+            <thead class="table-light">
                 <tr>
-                    <td class="fw-semibold">{{ item.name }}</td>
-                    <td>{{ item.relation }}</td>
-                    <td>{{ item.example }}</td>
-                    <td><app-badge [text]="item.level" [type]="levelColors[item.level]" /></td>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Qué los une</th>
+                    <th scope="col">Ejemplo</th>
+                    <th scope="col">Nivel</th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @for (item of items(); track item.id) {
+                    <tr>
+                        <td class="fw-semibold">{{ item.name }}</td>
+                        <td>{{ item.relation }}</td>
+                        <td>{{ item.example }}</td>
+                        <td><app-badge [text]="item.level" [type]="levelColors[item.level]" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 </div>

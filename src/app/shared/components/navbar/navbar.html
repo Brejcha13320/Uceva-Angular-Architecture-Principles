@@ -1,5 +1,5 @@
-<header class="bg-white border-bottom shadow-sm">
-    <div class="container-fluid d-flex align-items-center justify-content-between py-3 px-4">
+<header class="navbar navbar-expand-lg bg-white border-bottom shadow-sm py-3">
+    <div class="container-fluid px-4">
         <div class="d-flex align-items-center gap-2 fs-5 fw-semibold">
             <span class="badge text-bg-primary fs-5">
                 <app-icon icon="diagram-3" />
@@ -7,14 +7,26 @@
             Principios de Arquitectura
         </div>
 
-        <nav>
-            <ul class="nav nav-pills gap-1">
+        <button
+            class="navbar-toggler"
+            type="button"
+            aria-controls="mainNavbar"
+            aria-label="Abrir o cerrar menú"
+            [attr.aria-expanded]="menuOpen()"
+            (click)="menuOpen.set(!menuOpen())"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <nav id="mainNavbar" class="collapse navbar-collapse" [class.show]="menuOpen()">
+            <ul class="nav nav-pills flex-column flex-lg-row gap-1 ms-lg-auto mt-3 mt-lg-0">
                 @for (item of navbarItems(); track item.route) {
                     <li class="nav-item">
                         <a
                             class="nav-link d-flex align-items-center gap-2"
                             routerLinkActive="active"
                             [routerLink]="item.route"
+                            (click)="menuOpen.set(false)"
                         >
                             <app-icon [icon]="item.icon" />
                             {{ item.label }}
