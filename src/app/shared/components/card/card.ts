@@ -6,7 +6,6 @@ import { Icon } from '../icon/icon';
     selector: 'app-card',
     imports: [Icon],
     templateUrl: './card.html',
-    host: { class: 'd-block h-100' },
 })
 export class Card {
     readonly icon = input.required<string>();

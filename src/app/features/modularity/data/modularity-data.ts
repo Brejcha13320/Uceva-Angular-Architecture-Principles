@@ -1,4 +1,5 @@
 import { CardItem } from '../../../shared/interfaces/card';
+import { ModularityLevel } from '../interfaces/modularity';
 
 export const MODULARITY_CARDS: CardItem[] = [
     {
@@ -36,5 +37,50 @@ export const MODULARITY_CARDS: CardItem[] = [
         title: 'Ejemplo cotidiano',
         text: 'Un computador de escritorio: puedes cambiar la memoria o el disco sin reemplazar todo el equipo.',
         color: 'warning',
+    },
+];
+
+export const MODULARITY_DATA: ModularityLevel[] = [
+    {
+        id: 1,
+        name: 'Función',
+        description: 'Resuelve una tarea',
+        example: 'calcularTotal()',
+        scope: 'Código',
+    },
+    {
+        id: 2,
+        name: 'Clase',
+        description: 'Agrupa datos y acciones',
+        example: 'Factura',
+        scope: 'Código',
+    },
+    {
+        id: 3,
+        name: 'Componente',
+        description: 'Parte de la pantalla',
+        example: 'Navbar',
+        scope: 'Aplicación',
+    },
+    {
+        id: 4,
+        name: 'Feature',
+        description: 'Funcionalidad completa',
+        example: 'Gestión de pedidos',
+        scope: 'Aplicación',
+    },
+    {
+        id: 5,
+        name: 'Librería',
+        description: 'Código para varios proyectos',
+        example: 'ng-bootstrap',
+        scope: 'Sistema',
+    },
+    {
+        id: 6,
+        name: 'Microservicio',
+        description: 'Servicio que se despliega solo',
+        example: 'API de pagos',
+        scope: 'Sistema',
     },
 ];

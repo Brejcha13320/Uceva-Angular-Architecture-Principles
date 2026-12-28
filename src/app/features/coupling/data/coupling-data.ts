@@ -1,4 +1,5 @@
 import { CardItem } from '../../../shared/interfaces/card';
+import { CouplingType } from '../interfaces/coupling';
 
 export const COUPLING_CARDS: CardItem[] = [
     {
@@ -36,5 +37,50 @@ export const COUPLING_CARDS: CardItem[] = [
         title: 'Ejemplo cotidiano',
         text: 'Un enchufe: conectas cualquier aparato sin conocer la red eléctrica, porque solo comparten la forma de conexión.',
         color: 'warning',
+    },
+];
+
+export const COUPLING_DATA: CouplingType[] = [
+    {
+        id: 1,
+        name: 'De datos',
+        shares: 'Datos simples',
+        example: 'Enviar precio y cantidad',
+        level: 'Bajo',
+    },
+    {
+        id: 2,
+        name: 'De estampado',
+        shares: 'Un objeto completo',
+        example: 'Enviar el usuario por su correo',
+        level: 'Bajo',
+    },
+    {
+        id: 3,
+        name: 'De control',
+        shares: 'Una orden',
+        example: 'Enviar true para cambiar la función',
+        level: 'Medio',
+    },
+    {
+        id: 4,
+        name: 'Externo',
+        shares: 'Un formato externo',
+        example: 'Depender de la misma API',
+        level: 'Medio',
+    },
+    {
+        id: 5,
+        name: 'Común',
+        shares: 'Datos globales',
+        example: 'Modificar una variable global',
+        level: 'Alto',
+    },
+    {
+        id: 6,
+        name: 'De contenido',
+        shares: 'Su interior',
+        example: 'Cambiar variables de otro módulo',
+        level: 'Alto',
     },
 ];

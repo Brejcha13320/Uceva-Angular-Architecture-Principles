@@ -1,0 +1,27 @@
+<h2 class="fs-5 fw-semibold mb-1 mt-5">Niveles de modularidad</h2>
+<p class="text-secondary mb-3">
+    Un sistema se puede dividir a distintas escalas. La tabla va de la parte más pequeña a la más
+    grande, y el alcance indica dónde se aplica cada una.
+</p>
+<div class="card shadow-sm overflow-hidden">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+            <tr>
+                <th scope="col">Nivel</th>
+                <th scope="col">Descripción</th>
+                <th scope="col">Ejemplo</th>
+                <th scope="col">Alcance</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (item of items(); track item.id) {
+                <tr>
+                    <td class="fw-semibold">{{ item.name }}</td>
+                    <td>{{ item.description }}</td>
+                    <td>{{ item.example }}</td>
+                    <td><app-badge [text]="item.scope" [type]="scopeColors[item.scope]" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

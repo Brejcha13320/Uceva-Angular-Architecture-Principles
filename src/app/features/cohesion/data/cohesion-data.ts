@@ -1,4 +1,5 @@
 import { CardItem } from '../../../shared/interfaces/card';
+import { CohesionType } from '../interfaces/cohesion';
 
 export const COHESION_CARDS: CardItem[] = [
     {
@@ -37,4 +38,50 @@ export const COHESION_CARDS: CardItem[] = [
         text: 'Un cajón solo para cubiertos frente al cajón donde se guarda de todo: en el primero siempre sabes qué vas a encontrar.',
         color: 'warning',
     },
+];
+
+export const COHESION_DATA: CohesionType[] = [
+    {
+        id: 1,
+        name: 'Funcional',
+        relation: 'Una única tarea',
+        example: 'Calcular un total',
+        level: 'Alta',
+    },
+    {
+        id: 2,
+        name: 'Secuencial',
+        relation: 'Una salida es la siguiente entrada',
+        example: 'Leer y validar un archivo',
+        level: 'Alta',
+    },
+    {
+        id: 3,
+        name: 'Comunicacional',
+        relation: 'Usan los mismos datos',
+        example: 'Consultar e imprimir un pedido',
+        level: 'Media',
+    },
+    {
+        id: 4,
+        name: 'Procedimental',
+        relation: 'Siguen un orden',
+        example: 'Revisar permisos y abrir',
+        level: 'Media',
+    },
+    {
+        id: 5,
+        name: 'Temporal',
+        relation: 'Ocurren al mismo tiempo',
+        example: 'Tareas de inicio',
+        level: 'Baja',
+    },
+    {
+        id: 6,
+        name: 'Lógica',
+        relation: 'Solo se parecen',
+        example: 'Exportar PDF, Excel y CSV',
+        level: 'Baja',
+    },
+    { id: 7, name: 'Coincidental', relation: 'Ninguna', example: 'Archivo utils', level: 'Baja' },
 ];

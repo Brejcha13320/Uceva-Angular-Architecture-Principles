@@ -8,7 +8,7 @@ import { NavbarItem } from './shared/interfaces/navbar';
     selector: 'app-root',
     template: `
         <app-navbar [navbarItems]="navbarItems" />
-        <main class="container-fluid py-4">
+        <main class="container-fluid p-5">
             <router-outlet />
         </main>
     `,
