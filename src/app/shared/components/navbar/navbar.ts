@@ -9,6 +9,6 @@ import { Icon } from '../icon/icon';
     templateUrl: './navbar.html',
 })
 export class Navbar {
-    readonly navbarItems = input.required<NavbarItem[]>();
-    readonly menuOpen = signal(false);
+    readonly $navbarItems = input.required<NavbarItem[]>({ alias: 'navbarItems' });
+    readonly $menuOpen = signal(false);
 }

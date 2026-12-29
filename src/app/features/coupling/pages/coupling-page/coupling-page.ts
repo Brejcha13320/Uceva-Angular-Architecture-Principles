@@ -9,6 +9,6 @@ import { CouplingTable } from '../../components/coupling-table/coupling-table';
     templateUrl: './coupling-page.html',
 })
 export class CouplingPage {
-    protected readonly cards = COUPLING_CARDS;
-    protected readonly items = COUPLING_DATA;
+    readonly cards = COUPLING_CARDS;
+    readonly items = COUPLING_DATA;
 }

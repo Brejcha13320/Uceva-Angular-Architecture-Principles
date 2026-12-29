@@ -8,5 +8,5 @@ import { Card } from '../card/card';
     templateUrl: './card-group.html',
 })
 export class CardGroup {
-    readonly cards = input.required<CardItem[]>();
+    readonly $cards = input.required<CardItem[]>({ alias: 'cards' });
 }

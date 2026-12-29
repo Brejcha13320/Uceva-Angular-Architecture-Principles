@@ -1,12 +1,12 @@
 <div class="card h-100 overflow-hidden shadow-sm">
-    <div class="border-top border-4" [class]="borderClass()"></div>
+    <div class="border-top border-4" [class]="$borderClass()"></div>
     <div class="card-body">
         <div class="d-flex align-items-center gap-2 mb-2">
-            <span class="rounded-2 px-2 py-1" [class]="iconClass()">
-                <app-icon [icon]="icon()" />
+            <span class="rounded-2 px-2 py-1" [class]="$iconClass()">
+                <app-icon [icon]="$icon()" />
             </span>
-            <h2 class="fs-6 fw-semibold mb-0">{{ title() }}</h2>
+            <h2 class="fs-6 fw-semibold mb-0">{{ $title() }}</h2>
         </div>
-        <p class="text-secondary mb-0">{{ text() }}</p>
+        <p class="text-secondary mb-0">{{ $text() }}</p>
     </div>
 </div>

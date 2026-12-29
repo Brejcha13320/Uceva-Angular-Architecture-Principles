@@ -9,9 +9,8 @@ import { CohesionLevel, CohesionType } from '../../interfaces/cohesion';
     templateUrl: './cohesion-table.html',
 })
 export class CohesionTable {
-    readonly items = input.required<CohesionType[]>();
-
-    protected readonly levelColors: Record<CohesionLevel, BadgeType> = {
+    readonly $items = input.required<CohesionType[]>({ alias: 'items' });
+    readonly levelColors: Record<CohesionLevel, BadgeType> = {
         Alta: 'success',
         Media: 'warning',
         Baja: 'danger',

@@ -3,7 +3,8 @@
 {
     "extends": "./tsconfig.json",
     "compilerOptions": {
-        "types": ["vitest/globals", "@angular/localize"]
+        "esModuleInterop": true,
+        "types": ["jest", "@angular/localize"]
     },
-    "include": ["src/**/*.d.ts", "src/**/*.spec.ts"]
+    "include": ["setup-jest.ts", "src/**/*.d.ts", "src/**/*.spec.ts"]
 }

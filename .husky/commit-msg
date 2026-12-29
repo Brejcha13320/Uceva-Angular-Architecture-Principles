@@ -38,8 +38,8 @@ Para renombrarla: git branch -m feature/220123456-formulario-contacto"
 esac
 
 # --- Mensaje ---
-if ! echo "$mensaje" | grep -Eq '^(feat|fix|style|refactor|docs|chore|ci): [^ ]'; then
+if ! echo "$mensaje" | grep -Eq '^(feat|fix|style|refactor|docs|chore|ci|test): [^ ]'; then
   rechazar "el mensaje no sigue el formato 'tipo: descripción'." \
-    "Tipos: feat, fix, style, refactor, docs, chore, ci
+    "Tipos: feat, fix, style, refactor, docs, chore, ci, test
 Ejemplo: feat: agregar formulario de contacto"
 fi

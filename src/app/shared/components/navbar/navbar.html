@@ -12,21 +12,21 @@
             type="button"
             aria-controls="mainNavbar"
             aria-label="Abrir o cerrar menú"
-            [attr.aria-expanded]="menuOpen()"
-            (click)="menuOpen.set(!menuOpen())"
+            [attr.aria-expanded]="$menuOpen()"
+            (click)="$menuOpen.set(!$menuOpen())"
         >
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <nav id="mainNavbar" class="collapse navbar-collapse" [class.show]="menuOpen()">
+        <nav id="mainNavbar" class="collapse navbar-collapse" [class.show]="$menuOpen()">
             <ul class="nav nav-pills flex-column flex-lg-row gap-1 ms-lg-auto mt-3 mt-lg-0">
-                @for (item of navbarItems(); track item.route) {
+                @for (item of $navbarItems(); track item.route) {
                     <li class="nav-item">
                         <a
                             class="nav-link d-flex align-items-center gap-2"
                             routerLinkActive="active"
                             [routerLink]="item.route"
-                            (click)="menuOpen.set(false)"
+                            (click)="$menuOpen.set(false)"
                         >
                             <app-icon [icon]="item.icon" />
                             {{ item.label }}

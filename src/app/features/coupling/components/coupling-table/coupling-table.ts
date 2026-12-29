@@ -9,9 +9,8 @@ import { CouplingLevel, CouplingType } from '../../interfaces/coupling';
     templateUrl: './coupling-table.html',
 })
 export class CouplingTable {
-    readonly items = input.required<CouplingType[]>();
-
-    protected readonly levelColors: Record<CouplingLevel, BadgeType> = {
+    readonly $items = input.required<CouplingType[]>({ alias: 'items' });
+    readonly levelColors: Record<CouplingLevel, BadgeType> = {
         Bajo: 'success',
         Medio: 'warning',
         Alto: 'danger',

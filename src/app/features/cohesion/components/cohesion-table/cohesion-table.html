@@ -3,7 +3,6 @@
     Muestra qué une a las tareas de un módulo, de la mejor a la peor. Entre más alto sea el nivel,
     más enfocado está el módulo.
 </p>
-<!-- cohesion-table.html -->
 <div class="card shadow-sm overflow-hidden">
     <div class="table-responsive">
         <table class="table table-hover align-middle text-nowrap mb-0">
@@ -16,7 +15,7 @@
                 </tr>
             </thead>
             <tbody>
-                @for (item of items(); track item.id) {
+                @for (item of $items(); track item.id) {
                     <tr>
                         <td class="fw-semibold">{{ item.name }}</td>
                         <td>{{ item.relation }}</td>

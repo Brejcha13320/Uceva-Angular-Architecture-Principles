@@ -9,6 +9,6 @@ import { COHESION_CARDS, COHESION_DATA } from '../../data/cohesion-data';
     templateUrl: './cohesion-page.html',
 })
 export class CohesionPage {
-    protected readonly cards = COHESION_CARDS;
-    protected readonly items = COHESION_DATA;
+    readonly cards = COHESION_CARDS;
+    readonly items = COHESION_DATA;
 }

@@ -7,6 +7,6 @@ import { Icon } from '../icon/icon';
     templateUrl: './title.html',
 })
 export class Title {
-    readonly heading = input.required<string>();
-    readonly icon = input.required<string>();
+    readonly $title = input.required<string>({ alias: 'title' });
+    readonly $icon = input.required<string>({ alias: 'icon' });
 }

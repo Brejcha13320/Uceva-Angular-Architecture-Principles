@@ -9,9 +9,8 @@ import { ModularityLevel, ModularityScope } from '../../interfaces/modularity';
     templateUrl: './modularity-table.html',
 })
 export class ModularityTable {
-    readonly items = input.required<ModularityLevel[]>();
-
-    protected readonly scopeColors: Record<ModularityScope, BadgeType> = {
+    readonly $items = input.required<ModularityLevel[]>({ alias: 'items' });
+    readonly scopeColors: Record<ModularityScope, BadgeType> = {
         Código: 'info',
         Aplicación: 'primary',
         Sistema: 'secondary',
