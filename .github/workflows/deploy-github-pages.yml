@@ -47,11 +47,15 @@ jobs:
             - name: Build Angular
               run: npm run build -- --base-href "/${{ github.event.repository.name }}/"
 
-            # 7. Configure SPA fallback
+            # 7. Generar documentación técnica en /docs
+            - name: Build technical documentation
+              run: npx compodoc -p tsconfig.doc.json -d ./dist/uceva-angular-architecture-principles/browser/docs --language es-ES
+
+            # 8. Configure SPA fallback
             - name: Configure GitHub Pages fallback
               run: cp ./dist/uceva-angular-architecture-principles/browser/index.html ./dist/uceva-angular-architecture-principles/browser/404.html
 
-            # 7. Subir artefacto generado
+            # 9. Subir artefacto generado
             - name: Upload artifact
               uses: actions/upload-pages-artifact@v3
               with:
