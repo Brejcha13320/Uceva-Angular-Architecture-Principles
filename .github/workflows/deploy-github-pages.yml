@@ -19,6 +19,9 @@ jobs:
     build:
         runs-on: ubuntu-latest
 
+        env:
+            OUTPUT_DIR: ./dist/uceva-angular-architecture-principles/browser
+
         steps:
             # 1. Descargar el código
             - name: Checkout
@@ -39,9 +42,9 @@ jobs:
             - name: Install dependencies
               run: npm ci
 
-            # 5. Ejecutar pruebas unitarias
+            # 5. Ejecutar pruebas unitarias con cobertura
             - name: Run Unit Tests
-              run: npm test
+              run: npm test -- --coverage --coverageReporters=html --coverageReporters=text
 
             # 6. Generar build de Angular
             - name: Build Angular
@@ -49,17 +52,21 @@ jobs:
 
             # 7. Generar documentación técnica en /docs
             - name: Build technical documentation
-              run: npx compodoc -p tsconfig.doc.json -d ./dist/uceva-angular-architecture-principles/browser/docs --language es-ES
+              run: npx compodoc -p tsconfig.doc.json -d "$OUTPUT_DIR/docs" --language es-ES
 
-            # 8. Configure SPA fallback
+            # 8. Agregar reporte de cobertura en /test
+            - name: Add coverage report
+              run: cp -r ./coverage "$OUTPUT_DIR/test"
+
+            # 9. Configurar fallback de la SPA
             - name: Configure GitHub Pages fallback
-              run: cp ./dist/uceva-angular-architecture-principles/browser/index.html ./dist/uceva-angular-architecture-principles/browser/404.html
+              run: cp "$OUTPUT_DIR/index.html" "$OUTPUT_DIR/404.html"
 
-            # 9. Subir artefacto generado
+            # 10. Subir artefacto generado
             - name: Upload artifact
               uses: actions/upload-pages-artifact@v3
               with:
-                  path: ./dist/uceva-angular-architecture-principles/browser
+                  path: ${{ env.OUTPUT_DIR }}
 
     # Despliegue
     deploy:

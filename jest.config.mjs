@@ -5,5 +5,6 @@ export default {
         testEnvironment: 'jest-preset-angular/environments/jest-jsdom-env',
     }),
     setupFilesAfterEnv: ['<rootDir>/setup-jest.ts'],
+    coverageReporters: ['html', 'text', 'lcov', 'json', 'clover'],
     verbose: true,
 };
