@@ -1,6 +1,10 @@
 import { CardItem } from '../../../shared/interfaces/card';
 import { CouplingType } from '../interfaces/coupling';
 
+/**
+ * Tarjetas que explican el principio de acoplamiento: definición, características,
+ * aplicación en el proyecto, beneficios, señales de alerta y un ejemplo cotidiano.
+ */
 export const COUPLING_CARDS: CardItem[] = [
     {
         icon: 'book',
@@ -40,6 +44,10 @@ export const COUPLING_CARDS: CardItem[] = [
     },
 ];
 
+/**
+ * Seis tipos de acoplamiento, ordenados del más deseable (de datos)
+ * al menos deseable (de contenido).
+ */
 export const COUPLING_DATA: CouplingType[] = [
     {
         id: 1,

@@ -1,6 +1,10 @@
 import { CardItem } from '../../../shared/interfaces/card';
-import { CohesionType } from '../components/cohesion-table/interfaces/cohesion';
+import { CohesionType } from '../interfaces/cohesion';
 
+/**
+ * Tarjetas que explican el principio de cohesión: definición, características,
+ * aplicación en el proyecto, beneficios, señales de alerta y un ejemplo cotidiano.
+ */
 export const COHESION_CARDS: CardItem[] = [
     {
         icon: 'book',
@@ -40,6 +44,10 @@ export const COHESION_CARDS: CardItem[] = [
     },
 ];
 
+/**
+ * Los siete tipos de cohesión, ordenados del más deseable (funcional)
+ * al menos deseable (coincidental).
+ */
 export const COHESION_DATA: CohesionType[] = [
     {
         id: 1,

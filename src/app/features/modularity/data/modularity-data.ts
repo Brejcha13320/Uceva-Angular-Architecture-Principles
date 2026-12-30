@@ -1,6 +1,10 @@
 import { CardItem } from '../../../shared/interfaces/card';
 import { ModularityLevel } from '../interfaces/modularity';
 
+/**
+ * Tarjetas que explican el principio de modularidad: definición, características,
+ * aplicación en el proyecto, beneficios, señales de alerta y un ejemplo cotidiano.
+ */
 export const MODULARITY_CARDS: CardItem[] = [
     {
         icon: 'book',
@@ -40,6 +44,10 @@ export const MODULARITY_CARDS: CardItem[] = [
     },
 ];
 
+/**
+ * Seis niveles de modularidad, ordenados del más pequeño (función)
+ * al más grande (microservicio).
+ */
 export const MODULARITY_DATA: ModularityLevel[] = [
     {
         id: 1,
