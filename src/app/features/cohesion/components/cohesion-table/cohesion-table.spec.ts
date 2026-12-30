@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CohesionTable } from './cohesion-table';
-import { CohesionType } from '../../interfaces/cohesion';
+import { CohesionType } from './interfaces/cohesion';
 
 describe('CohesionTable', () => {
     let fixture: ComponentFixture<CohesionTable>;

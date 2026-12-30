@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { Badge } from '../../../../shared/components/badge/badge';
 import { BadgeType } from '../../../../shared/interfaces/badge';
-import { CohesionLevel, CohesionType } from '../../interfaces/cohesion';
+import { CohesionLevel, CohesionType } from './interfaces/cohesion';
 
 @Component({
     selector: 'app-cohesion-table',

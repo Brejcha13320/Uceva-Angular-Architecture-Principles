@@ -14,7 +14,7 @@ import { NavbarItem } from './shared/interfaces/navbar';
     `,
 })
 export class App {
-    protected readonly navbarItems: NavbarItem[] = [
+    readonly navbarItems: NavbarItem[] = [
         { label: 'Modularidad', route: '/modularity', icon: 'boxes' },
         { label: 'Cohesión', route: '/cohesion', icon: 'bullseye' },
         { label: 'Acoplamiento', route: '/coupling', icon: 'link-45deg' },

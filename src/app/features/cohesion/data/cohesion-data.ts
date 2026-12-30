@@ -1,5 +1,5 @@
 import { CardItem } from '../../../shared/interfaces/card';
-import { CohesionType } from '../interfaces/cohesion';
+import { CohesionType } from '../components/cohesion-table/interfaces/cohesion';
 
 export const COHESION_CARDS: CardItem[] = [
     {
